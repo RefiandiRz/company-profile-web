@@ -5,6 +5,16 @@
   --color-secondary: #FDF200;
 }
 
+html {
+  scrollbar-gutter: stable both-edges;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 .gradient-text {
   background: linear-gradient(to top right, #07AEC0, #FDF200);
   -webkit-background-clip: text;

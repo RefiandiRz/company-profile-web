@@ -2,17 +2,12 @@ import { Mail, Linkedin, Github } from "lucide-react";
 import { motion } from "motion/react";
 import { gsap } from "gsap";
 import _ScrollTrigger from "gsap/ScrollTrigger";
-
+import FadeIn from "./motion/FadeIn";
 gsap.registerPlugin(_ScrollTrigger);
 
 function Card({ name, job, image, email, linkedin, github }) {
   return (
-    <motion.div
-      className="profile bg-white rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition-shadow duration-300 max-w-sm min-w-[250px]"
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      transition={{ duration: 1, delay: 0.25 }}
-    >
+    <FadeIn className="profile bg-white rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition-shadow duration-300 max-w-sm min-w-[250px]">
       {/* Card Header with Background */}
       <div className=" h-24 bg-gradient-to-tr from-primary to-secondary"></div>
 
@@ -65,7 +60,7 @@ function Card({ name, job, image, email, linkedin, github }) {
           )}
         </div>
       </div>
-    </motion.div>
+    </FadeIn>
   );
 }
 

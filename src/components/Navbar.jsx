@@ -1,16 +1,16 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import logo from "/img/logo.png";
+import { Link } from "react-router-dom";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
   const navLinks = [
-    { name: "Home", href: "#home" },
-    { name: "About", href: "#about" },
-    { name: "What We Do", href: "#services" },
-    { name: "Resources", href: "#Resources" },
-    { name: "Contact", href: "#contact" },
+    { name: "About", href: "/" },
+    { name: "What We Do", href: "/we-do" },
+    { name: "Resources", href: "/resource" },
+    { name: "Contact", href: "/contact" },
   ];
 
   return (
@@ -19,23 +19,23 @@ export default function Navbar() {
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <div className="flex-shrink-0">
-            <a href="#" className="text-3xl font-bold">
+            <Link to="/" className="text-3xl font-bold">
               <img src={logo} style={{ width: "60px", height: "50px" }} />
               {/* Logo */}
-            </a>
+            </Link>
           </div>
 
           {/* Desktop Navigation */}
           <div className="hidden md:block">
             <div className="ml-10 flex items-center space-x-4">
               {navLinks.map((link) => (
-                <a
+                <Link
                   key={link.name}
-                  href={link.href}
-                  className="px-3 text-black py-2 rounded-md text-md font-medium hover:bg-slate-700 transition duration-300"
+                  to={link.href}
+                  className="px-3 text-primary py-2 rounded-md text-md font-medium hover:bg-primary hover:text-slate-50 transition duration-300"
                 >
                   {link.name}
-                </a>
+                </Link>
               ))}
             </div>
           </div>
@@ -64,7 +64,7 @@ export default function Navbar() {
               <a
                 key={link.name}
                 href={link.href}
-                className="block text-black px-3 py-2 rounded-md text-base font-medium hover:bg-slate-700 transition duration-300"
+                className="block text-primary px-3 py-2 rounded-md text-base font-medium hover:bg-slate-700 transition duration-300"
                 onClick={() => setIsOpen(false)}
               >
                 {link.name}
